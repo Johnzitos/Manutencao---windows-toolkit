@@ -1,0 +1,39 @@
+# Logs e relatórios gerados em atendimento
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+diagnostico_*.txt
+relatorio_bateria_*.html
+Backup_Drivers_*/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*secret*
+*credentials*
+
+# Bancos de dados e dumps
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+
+# Arquivos de sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Artefatos temporários de testes
+tests/.tmp/
+coverage/
