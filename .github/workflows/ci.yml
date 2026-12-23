@@ -29,8 +29,7 @@ jobs:
 
       - name: Executar ShellCheck (-x)
         run: |
-          shellcheck -x manutencao.sh
-          shellcheck -x tests/run_tests.sh
+          shellcheck -x manutencao.sh lib/*.sh tests/*.sh tests/helpers/*.sh
 
       - name: Executar suíte de testes em ambiente controlado (env -i)
         run: |
