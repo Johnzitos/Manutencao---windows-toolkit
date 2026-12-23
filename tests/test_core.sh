@@ -51,13 +51,10 @@ test_cli_check_falha_sem_dependencias() {
 }
 
 test_validar_configuracao_sucesso_e_falha() {
-    WT_SYSTEM_DRIVE="D:"
-    validar_configuracao || return 1
+    WT_SYSTEM_DRIVE="D:" validar_configuracao || return 1
 
     local rc=0 err_out=""
-    WT_SYSTEM_DRIVE="invalido"
-    err_out="$(validar_configuracao 2>&1)" || rc=$?
-    WT_SYSTEM_DRIVE="C:"
+    err_out="$(WT_SYSTEM_DRIVE="invalido" validar_configuracao 2>&1)" || rc=$?
 
     assert_status 2 "${rc}" "WT_SYSTEM_DRIVE inválido deve retornar 2" || return 1
     assert_contains "${err_out}" "WT_SYSTEM_DRIVE inválido" || return 1

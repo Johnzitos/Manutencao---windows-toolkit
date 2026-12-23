@@ -39,14 +39,12 @@ test_seg_top_processos_pid_invalido_e_valido() {
 
 test_backup_drivers_exige_admin_e_exporta() {
     setup_mocks
-    IS_ADMIN=0
     local rc=0
-    backup_drivers >/dev/null 2>&1 || rc=$?
+    IS_ADMIN=0 backup_drivers >/dev/null 2>&1 || rc=$?
     assert_status 1 "${rc}" "backup_drivers deve negar execução sem admin" || { teardown_mocks; return 1; }
 
-    IS_ADMIN=1
     rc=0
-    backup_drivers <<<$'D:\\DriversBackup\n' >/dev/null 2>&1 || rc=$?
+    IS_ADMIN=1 backup_drivers <<<$'D:\\DriversBackup\n' >/dev/null 2>&1 || rc=$?
     assert_status 0 "${rc}" "backup_drivers com admin deve retornar 0" || { teardown_mocks; return 1; }
     assert_file_contains "${MOCK_LOG_FILE}" 'DISM /online /export-driver /destination:D:\DriversBackup' || { teardown_mocks; return 1; }
     teardown_mocks
@@ -68,14 +66,12 @@ test_backup_pastas_usuario_destino_vazio_e_sucesso() {
 
 test_menu_energia_uefi_exige_admin_e_confirma() {
     setup_mocks
-    IS_ADMIN=0
     local rc=0
-    menu_energia <<<$'2\n' >/dev/null 2>&1 || rc=$?
+    IS_ADMIN=0 menu_energia <<<$'2\n' >/dev/null 2>&1 || rc=$?
     assert_status 1 "${rc}" "Reiniciar para UEFI sem admin deve retornar 1" || { teardown_mocks; return 1; }
 
-    IS_ADMIN=1
     rc=0
-    menu_energia <<<$'2\ns\n' >/dev/null 2>&1 || rc=$?
+    IS_ADMIN=1 menu_energia <<<$'2\ns\n' >/dev/null 2>&1 || rc=$?
     assert_status 0 "${rc}" "Reiniciar para UEFI com admin e confirmação deve retornar 0" || { teardown_mocks; return 1; }
     assert_file_contains "${MOCK_LOG_FILE}" "SHUTDOWN /r /fw /t 0" || { teardown_mocks; return 1; }
     teardown_mocks
