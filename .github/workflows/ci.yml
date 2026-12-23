@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Sintaxe, ShellCheck e Testes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Verificar sintaxe Bash (bash -n)
+        run: |
+          bash -n manutencao.sh
+          for f in lib/*.sh tests/*.sh tests/helpers/*.sh; do
+            bash -n "$f"
+          done
+
+      - name: Executar ShellCheck (-x)
+        run: |
+          shellcheck -x manutencao.sh
+          shellcheck -x tests/run_tests.sh
+
+      - name: Executar suíte de testes em ambiente controlado (env -i)
+        run: |
+          chmod +x manutencao.sh tests/run_tests.sh
+          env -i PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+            TMPDIR="/tmp" \
+            bash ./tests/run_tests.sh
